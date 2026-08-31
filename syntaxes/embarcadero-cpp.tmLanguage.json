@@ -1,0 +1,42 @@
+{
+  "scopeName": "builderbridge.embarcadero.cpp.injection",
+  "injectionSelector": "L:source.cpp, L:source.c",
+  "patterns": [
+    {
+      "name": "storage.modifier.visibility.embarcadero.cpp",
+      "match": "\\b(__published|__automated)\\b"
+    },
+    {
+      "name": "storage.modifier.class.embarcadero.cpp",
+      "match": "\\b(DELPHICLASS|DELPHIRECORD|DELPHIRTTI|PASCALIMPLEMENTATION|PACKAGE|DELPHI_PACKAGE|RTL_DELPHIRETURN|HIDESBASE|DYNAMIC)\\b"
+    },
+    {
+      "name": "storage.modifier.embarcadero.cpp",
+      "match": "\\b(__closure|__classmethod|__msfastcall|__msreturn|__thread|__pascal|_pascal|__declspec|__interface|__import|_import|__export|_export)\\b"
+    },
+    {
+      "name": "storage.type.integral.embarcadero.cpp",
+      "match": "\\b(__int8|__int16|__int32|__int64)\\b"
+    },
+    {
+      "name": "support.type.declspec.embarcadero.cpp",
+      "match": "\\b(package|delphiclass|delphirecord|delphireturn|delphirtti|dynamic|hidesbase|pascalimplementation)\\b"
+    },
+    {
+      "name": "keyword.operator.typeof.embarcadero.cpp",
+      "match": "\\b(typeof|__typeof|__typeof__)\\b"
+    },
+    {
+      "name": "keyword.operator.rtti.embarcadero.cpp",
+      "match": "\\b(__classid|__delphirtti|__dispid|__rtti)\\b"
+    },
+    {
+      "name": "storage.modifier.property.embarcadero.cpp",
+      "match": "\\b__property\\b"
+    },
+    {
+      "name": "keyword.control.exception.finally.embarcadero.cpp",
+      "match": "\\b__finally\\b"
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+[
+  {
+    "ano_lancamento": 1997,
+    "nome_comercial": "C++Builder 1",
+    "codinome": "Ebony",
+    "versao_interna_studio": null,
+    "observacoes": "Primeira versão lançada."
+  },
+  {
+    "ano_lancamento": 1998,
+    "nome_comercial": "C++Builder 3",
+    "codinome": "Tucson",
+    "versao_interna_studio": null,
+    "observacoes": "A versão 2 foi pulada para alinhar o número de versão com o lançamento do Delphi 3."
+  },
+  {
+    "ano_lancamento": 1999,
+    "nome_comercial": "C++Builder 4",
+    "codinome": "Jedi",
+    "versao_interna_studio": null,
+    "observacoes": null
+  },
+  {
+    "ano_lancamento": 2000,
+    "nome_comercial": "C++Builder 5",
+    "codinome": "Macaw",
+    "versao_interna_studio": null,
+    "observacoes": null
+  },
+  {
+    "ano_lancamento": 2002,
+    "nome_comercial": "C++Builder 6",
+    "codinome": "Raptor",
+    "versao_interna_studio": null,
+    "observacoes": "Última versão clássica independente antes das tentativas de integração."
+  },
+  {
+    "ano_lancamento": 2003,
+    "nome_comercial": "C++BuilderX",
+    "codinome": "Caesar",
+    "versao_interna_studio": null,
+    "observacoes": "Uma IDE completamente diferente, focada em multiplataforma e mobile da época. Não era 100% compatível com a VCL tradicional."
+  },
+  {
+    "ano_lancamento": 2005,
+    "nome_comercial": "C++Builder 2006",
+    "codinome": "Dexter",
+    "versao_interna_studio": "4.0",
+    "observacoes": "Retorno à linha principal da VCL, agora totalmente integrado ao Borland Developer Studio (BDS) junto com o Delphi."
+  },
+  {
+    "ano_lancamento": 2007,
+    "nome_comercial": "C++Builder 2007",
+    "codinome": "Spacely / Highlander",
+    "versao_interna_studio": "5.0",
+    "observacoes": "A partir daqui, compartilha os mesmos codinomes e ciclo de vida do Delphi dentro do RAD Studio."
+  },
+  {
+    "ano_lancamento": 2008,
+    "nome_comercial": "C++Builder 2009",
+    "codinome": "Tiburón",
+    "versao_interna_studio": "6.0",
+    "observacoes": null
+  },
+  {
+    "ano_lancamento": 2009,
+    "nome_comercial": "C++Builder 2010",
+    "codinome": "Weaver",
+    "versao_interna_studio": "7.0",
+    "observacoes": "A numeração de marketing evitou o número 13."
+  },
+  {
+    "ano_lancamento": 2010,
+    "nome_comercial": "C++Builder XE",
+    "codinome": "Fulcrum",
+    "versao_interna_studio": "8.0",
+    "observacoes": null
+  },
+  {
+    "ano_lancamento": 2011,
+    "nome_comercial": "C++Builder XE2",
+    "codinome": "Pulsar",
+    "versao_interna_studio": "9.0",
+    "observacoes": null
+  },
+  {
+    "ano_lancamento": 2012,
+    "nome_comercial": "C++Builder XE3",
+    "codinome": "Waterdragon",
+    "versao_interna_studio": "10.0",
+    "observacoes": null
+  },
+  {
+    "ano_lancamento": 2013,
+    "nome_comercial": "C++Builder XE4",
+    "codinome": "Quintessence",
+    "versao_interna_studio": "11.0",
+    "observacoes": null
+  },
+  {
+    "ano_lancamento": 2013,
+    "nome_comercial": "C++Builder XE5",
+    "codinome": "Zephyr",
+    "versao_interna_studio": "12.0",
+    "observacoes": null
+  },
+  {
+    "ano_lancamento": 2014,
+    "nome_comercial": "C++Builder XE6",
+    "codinome": "Proteus",
+    "versao_interna_studio": "14.0",
+    "observacoes": "A versão interna 13.0 foi pulada por superstição."
+  },
+  {
+    "ano_lancamento": 2014,
+    "nome_comercial": "C++Builder XE7",
+    "codinome": "Carpathia",
+    "versao_interna_studio": "15.0",
+    "observacoes": null
+  },
+  {
+    "ano_lancamento": 2015,
+    "nome_comercial": "C++Builder XE8",
+    "codinome": "Elbrus",
+    "versao_interna_studio": "16.0",
+    "observacoes": null
+  },
+  {
+    "ano_lancamento": 2015,
+    "nome_comercial": "C++Builder 10 Seattle",
+    "codinome": "Aitana",
+    "versao_interna_studio": "17.0",
+    "observacoes": null
+  },
+  {
+    "ano_lancamento": 2016,
+    "nome_comercial": "C++Builder 10.1 Berlin",
+    "codinome": "Big Ben",
+    "versao_interna_studio": "18.0",
+    "observacoes": null
+  },
+  {
+    "ano_lancamento": 2017,
+    "nome_comercial": "C++Builder 10.2 Tokyo",
+    "codinome": "Godzilla",
+    "versao_interna_studio": "19.0",
+    "observacoes": null
+  },
+  {
+    "ano_lancamento": 2018,
+    "nome_comercial": "C++Builder 10.3 Rio",
+    "codinome": "Carnival",
+    "versao_interna_studio": "20.0",
+    "observacoes": null
+  },
+  {
+    "ano_lancamento": 2020,
+    "nome_comercial": "C++Builder 10.4 Sydney",
+    "codinome": "Denali",
+    "versao_interna_studio": "21.0",
+    "observacoes": "Última versão da linha 10.x. Não houve outras maiores que 10.6 por diante."
+  },
+  {
+    "ano_lancamento": 2021,
+    "nome_comercial": "C++Builder 11 Alexandria",
+    "codinome": "Olympus",
+    "versao_interna_studio": "22.0",
+    "observacoes": null
+  },
+  {
+    "ano_lancamento": 2023,
+    "nome_comercial": "C++Builder 12 Athens",
+    "codinome": "Yukon",
+    "versao_interna_studio": "23.0",
+    "observacoes": null
+  },
+  {
+    "ano_lancamento": 2025,
+    "nome_comercial": "C++Builder 13 Florence",
+    "codinome": "Florence",
+    "versao_interna_studio": "30.0",
+    "observacoes": "Quebrou o tabu do número 13. Pulou direto pro 30, ao invés de continuar do 13 por diante."
+  }
+]
