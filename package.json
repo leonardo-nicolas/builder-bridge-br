@@ -1,0 +1,568 @@
+{
+  "name": "builder-bridge-br",
+  "displayName": "Builder Bridge BR",
+  "publisher": "builderbridgebr",
+  "description": "Extensão em português brasileiro para integrar o Visual Studio Code a projetos Embarcadero RAD Studio™ e C++Builder®: compilação, gerenciamento de .cbproj, IntelliSense e depuração. Projeto independente, não oficial e sem afiliação com a Embarcadero.",
+  "version": "0.0.1",
+  "license": "GPL-3.0-only",
+  "engines": {
+    "vscode": "^1.134.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onLanguage:cpp",
+    "onLanguage:c",
+    "onView:builderBridge.projectManager",
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "builder-bridge-br.selectMainProject",
+        "title": "Builder Bridge BR: Projeto principal do Workspace",
+        "icon": "$(folder-opened)"
+      },
+      {
+        "command": "builder-bridge-br.refreshProject",
+        "title": "Builder Bridge BR: Atualizar projeto",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "builder-bridge-br.projectInfo",
+        "title": "Builder Bridge BR: Informações do Projeto",
+        "icon": "$(info)"
+      },
+      {
+        "command": "builder-bridge-br.openFile",
+        "title": "Abrir arquivo"
+      },
+      {
+        "command": "builder-bridge-br.openUnitCpp",
+        "title": "Abrir CPP da Unit",
+        "icon": "$(file-code)"
+      },
+      {
+        "command": "builder-bridge-br.openUnitHeader",
+        "title": "Abrir Header da Unit",
+        "icon": "$(symbol-interface)"
+      },
+      {
+        "command": "builder-bridge-br.targetClean",
+        "title": "Limpar",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "builder-bridge-br.targetMake",
+        "title": "Make",
+        "icon": "$(run)"
+      },
+      {
+        "command": "builder-bridge-br.targetBuild",
+        "title": "Build",
+        "icon": "$(tools)"
+      },
+      {
+        "command": "builder-bridge-br.setDefaultTarget",
+        "title": "Definir como padrão",
+        "icon": "$(check)"
+      },
+      {
+        "command": "builder-bridge-br.addToProject",
+        "title": "Adicionar ao projeto",
+        "icon": "$(add)"
+      },
+      {
+        "command": "builder-bridge-br.compileFile",
+        "title": "Compilar",
+        "icon": "$(play)"
+      },
+      {
+        "command": "builder-bridge-br.removeFromBuild",
+        "title": "Remover do build",
+        "icon": "$(circle-slash)"
+      },
+      {
+        "command": "builder-bridge-br.removeFromProject",
+        "title": "Remover do projeto",
+        "icon": "$(remove)"
+      },
+      {
+        "command": "builder-bridge-br.closeProject",
+        "title": "Fechar projeto",
+        "icon": "$(close)"
+      },
+      {
+        "command": "builder-bridge-br.closeGroupProject",
+        "title": "Fechar groupproj",
+        "icon": "$(close)"
+      },
+      {
+        "command": "builder-bridge-br.projectMake",
+        "title": "Make",
+        "icon": "$(run)"
+      },
+      {
+        "command": "builder-bridge-br.projectBuild",
+        "title": "Build",
+        "icon": "$(tools)"
+      },
+      {
+        "command": "builder-bridge-br.generateProjectIntelliSense",
+        "title": "Gerar IntelliSense pelas dependências",
+        "icon": "$(references)"
+      },
+      {
+        "command": "builder-bridge-br.openRadStudioSingle",
+        "title": "Abrir projeto com o RAD Studio",
+        "icon": "$(link-external)"
+      },
+      {
+        "command": "builder-bridge-br.openDefaultRadStudio",
+        "title": "Abrir projeto com o RAD Studio padrão",
+        "icon": "$(link-external)"
+      },
+      {
+        "command": "builder-bridge-br.openOtherRadStudio",
+        "title": "Abrir projeto com outra versão do RAD Studio...",
+        "icon": "$(versions)"
+      },
+      {
+        "command": "builder-bridge-br.openGroupRadStudioSingle",
+        "title": "Abrir groupproj com o RAD Studio",
+        "icon": "$(link-external)"
+      },
+      {
+        "command": "builder-bridge-br.openGroupDefaultRadStudio",
+        "title": "Abrir groupproj com o RAD Studio padrão",
+        "icon": "$(link-external)"
+      },
+      {
+        "command": "builder-bridge-br.openGroupOtherRadStudio",
+        "title": "Abrir groupproj com outra versão do RAD Studio...",
+        "icon": "$(versions)"
+      },
+      {
+        "command": "builder-bridge-br.newCppUnit",
+        "title": "Unit C++",
+        "icon": "$(new-file)"
+      },
+      {
+        "command": "builder-bridge-br.newCppFile",
+        "title": "Código C++",
+        "icon": "$(file-code)"
+      },
+      {
+        "command": "builder-bridge-br.newHeaderFile",
+        "title": "Arquivo Header (.h/.hpp)",
+        "icon": "$(symbol-interface)"
+      },
+      {
+        "command": "builder-bridge-br.newDelphiUnit",
+        "title": "Unit Delphi (.pas)",
+        "icon": "$(file-code)"
+      },
+      {
+        "command": "builder-bridge-br.newVirtualFolder",
+        "title": "Pasta virtual",
+        "icon": "$(new-folder)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "builderBridge",
+          "title": "Builder Bridge BR",
+          "icon": "media/builder-bridge.svg"
+        }
+      ]
+    },
+    "views": {
+      "builderBridge": [
+        {
+          "id": "builderBridge.projectManager",
+          "name": "Projeto",
+          "contextualTitle": "Builder Bridge BR",
+          "when": "isWindows"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "builderBridge.projectManager",
+        "contents": "Nenhum projeto C++Builder selecionado.\n\n[Selecionar projeto .cbproj](command:builder-bridge-br.selectMainProject)",
+        "when": "!builderBridge.hasProject"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "builder-bridge-br.selectMainProject",
+          "when": "view == builderBridge.projectManager",
+          "group": "navigation@1"
+        },
+        {
+          "command": "builder-bridge-br.refreshProject",
+          "when": "view == builderBridge.projectManager && builderBridge.hasProject",
+          "group": "navigation@2"
+        },
+        {
+          "command": "builder-bridge-br.projectInfo",
+          "when": "view == builderBridge.projectManager && builderBridge.hasProject",
+          "group": "navigation@3"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "builder-bridge-br.openUnitCpp",
+          "when": "view == builderBridge.projectManager && viewItem == builderBridge.unit",
+          "group": "inline@1"
+        },
+        {
+          "command": "builder-bridge-br.openUnitHeader",
+          "when": "view == builderBridge.projectManager && viewItem == builderBridge.unit",
+          "group": "inline@2"
+        },
+        {
+          "command": "builder-bridge-br.targetClean",
+          "when": "view == builderBridge.projectManager && viewItem == builderBridge.config",
+          "group": "1_build@1"
+        },
+        {
+          "command": "builder-bridge-br.targetMake",
+          "when": "view == builderBridge.projectManager && viewItem == builderBridge.config",
+          "group": "1_build@2"
+        },
+        {
+          "command": "builder-bridge-br.targetBuild",
+          "when": "view == builderBridge.projectManager && viewItem == builderBridge.config",
+          "group": "1_build@3"
+        },
+        {
+          "command": "builder-bridge-br.setDefaultTarget",
+          "when": "view == builderBridge.projectManager && viewItem == builderBridge.config",
+          "group": "2_target@1"
+        },
+        {
+          "command": "builder-bridge-br.compileFile",
+          "when": "view == builderBridge.projectManager && (viewItem == builderBridge.unit || viewItem == builderBridge.cpp || viewItem == builderBridge.header || viewItem == builderBridge.hpp || viewItem == builderBridge.pascal)",
+          "group": "1_build@1"
+        },
+        {
+          "command": "builder-bridge-br.removeFromBuild",
+          "when": "view == builderBridge.projectManager && (viewItem == builderBridge.unit || viewItem == builderBridge.cpp || viewItem == builderBridge.header || viewItem == builderBridge.hpp || viewItem == builderBridge.pascal)",
+          "group": "2_project@1"
+        },
+        {
+          "command": "builder-bridge-br.removeFromProject",
+          "when": "view == builderBridge.projectManager && (viewItem == builderBridge.unit || viewItem == builderBridge.cpp || viewItem == builderBridge.header || viewItem == builderBridge.hpp || viewItem == builderBridge.pascal)",
+          "group": "2_project@2"
+        },
+        {
+          "command": "builder-bridge-br.closeProject",
+          "when": "view == builderBridge.projectManager && viewItem == builderBridge.project",
+          "group": "0_project@1"
+        },
+        {
+          "command": "builder-bridge-br.closeGroupProject",
+          "when": "view == builderBridge.projectManager && viewItem == builderBridge.groupProject",
+          "group": "0_project@1"
+        },
+        {
+          "command": "builder-bridge-br.projectMake",
+          "when": "view == builderBridge.projectManager && viewItem == builderBridge.project",
+          "group": "1_build@1"
+        },
+        {
+          "command": "builder-bridge-br.projectBuild",
+          "when": "view == builderBridge.projectManager && viewItem == builderBridge.project",
+          "group": "1_build@2"
+        },
+        {
+          "command": "builder-bridge-br.openGroupRadStudioSingle",
+          "when": "view == builderBridge.projectManager && viewItem == builderBridge.groupProject && builderBridge.hasSingleRadStudio",
+          "group": "2_rad@1"
+        },
+        {
+          "command": "builder-bridge-br.openGroupDefaultRadStudio",
+          "when": "view == builderBridge.projectManager && viewItem == builderBridge.groupProject && builderBridge.hasMultipleRadStudios",
+          "group": "2_rad@1"
+        },
+        {
+          "command": "builder-bridge-br.openGroupOtherRadStudio",
+          "when": "view == builderBridge.projectManager && viewItem == builderBridge.groupProject && builderBridge.hasMultipleRadStudios",
+          "group": "2_rad@2"
+        },
+        {
+          "command": "builder-bridge-br.generateProjectIntelliSense",
+          "when": "view == builderBridge.projectManager && viewItem == builderBridge.project",
+          "group": "2_intellisense@1"
+        },
+        {
+          "command": "builder-bridge-br.openRadStudioSingle",
+          "when": "view == builderBridge.projectManager && viewItem == builderBridge.project && builderBridge.hasSingleRadStudio",
+          "group": "2_rad@1"
+        },
+        {
+          "command": "builder-bridge-br.openDefaultRadStudio",
+          "when": "view == builderBridge.projectManager && viewItem == builderBridge.project && builderBridge.hasMultipleRadStudios",
+          "group": "2_rad@1"
+        },
+        {
+          "command": "builder-bridge-br.openOtherRadStudio",
+          "when": "view == builderBridge.projectManager && viewItem == builderBridge.project && builderBridge.hasMultipleRadStudios",
+          "group": "2_rad@2"
+        },
+        {
+          "submenu": "builderBridge.newItem",
+          "when": "view == builderBridge.projectManager && (viewItem == builderBridge.project || viewItem == builderBridge.folder)",
+          "group": "0_new@1"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "builder-bridge-br.openFile",
+          "when": "false"
+        },
+        {
+          "command": "builder-bridge-br.openUnitCpp",
+          "when": "false"
+        },
+        {
+          "command": "builder-bridge-br.openUnitHeader",
+          "when": "false"
+        },
+        {
+          "command": "builder-bridge-br.targetClean",
+          "when": "false"
+        },
+        {
+          "command": "builder-bridge-br.targetMake",
+          "when": "false"
+        },
+        {
+          "command": "builder-bridge-br.targetBuild",
+          "when": "false"
+        },
+        {
+          "command": "builder-bridge-br.setDefaultTarget",
+          "when": "false"
+        },
+        {
+          "command": "builder-bridge-br.addToProject",
+          "when": "false"
+        },
+        {
+          "command": "builder-bridge-br.compileFile",
+          "when": "false"
+        },
+        {
+          "command": "builder-bridge-br.removeFromBuild",
+          "when": "false"
+        },
+        {
+          "command": "builder-bridge-br.removeFromProject",
+          "when": "false"
+        },
+        {
+          "command": "builder-bridge-br.closeProject",
+          "when": "false"
+        },
+        {
+          "command": "builder-bridge-br.closeGroupProject",
+          "when": "false"
+        },
+        {
+          "command": "builder-bridge-br.projectMake",
+          "when": "false"
+        },
+        {
+          "command": "builder-bridge-br.projectBuild",
+          "when": "false"
+        },
+        {
+          "command": "builder-bridge-br.generateProjectIntelliSense",
+          "when": "false"
+        },
+        {
+          "command": "builder-bridge-br.openRadStudioSingle",
+          "when": "false"
+        },
+        {
+          "command": "builder-bridge-br.openDefaultRadStudio",
+          "when": "false"
+        },
+        {
+          "command": "builder-bridge-br.openOtherRadStudio",
+          "when": "false"
+        },
+        {
+          "command": "builder-bridge-br.openGroupRadStudioSingle",
+          "when": "false"
+        },
+        {
+          "command": "builder-bridge-br.openGroupDefaultRadStudio",
+          "when": "false"
+        },
+        {
+          "command": "builder-bridge-br.openGroupOtherRadStudio",
+          "when": "false"
+        },
+        {
+          "command": "builder-bridge-br.newCppUnit",
+          "when": "false"
+        },
+        {
+          "command": "builder-bridge-br.newCppFile",
+          "when": "false"
+        },
+        {
+          "command": "builder-bridge-br.newHeaderFile",
+          "when": "false"
+        },
+        {
+          "command": "builder-bridge-br.newDelphiUnit",
+          "when": "false"
+        },
+        {
+          "command": "builder-bridge-br.newVirtualFolder",
+          "when": "false"
+        }
+      ],
+      "explorer/context": [
+        {
+          "submenu": "builderBridge.sourceExplorer",
+          "when": "isWindows && (explorerResourceIsFolder == true || resourceExtname == .cpp || resourceExtname == .h || resourceExtname == .hpp || resourceExtname == .pas)",
+          "group": "navigation"
+        }
+      ],
+      "builderBridge.sourceExplorer": [
+        {
+          "submenu": "builderBridge.newItem",
+          "when": "explorerResourceIsFolder == true",
+          "group": "0_new@1"
+        },
+        {
+          "command": "builder-bridge-br.addToProject",
+          "group": "1_project@1",
+          "when": "resourceExtname == .cpp || resourceExtname == .h || resourceExtname == .hpp || resourceExtname == .pas"
+        },
+        {
+          "command": "builder-bridge-br.compileFile",
+          "group": "2_build@1",
+          "when": "resourceExtname == .cpp || resourceExtname == .h || resourceExtname == .hpp || resourceExtname == .pas"
+        },
+        {
+          "command": "builder-bridge-br.removeFromBuild",
+          "group": "3_remove@1",
+          "when": "resourceExtname == .cpp || resourceExtname == .h || resourceExtname == .hpp || resourceExtname == .pas"
+        },
+        {
+          "command": "builder-bridge-br.removeFromProject",
+          "group": "3_remove@2",
+          "when": "resourceExtname == .cpp || resourceExtname == .h || resourceExtname == .hpp || resourceExtname == .pas"
+        }
+      ],
+      "builderBridge.newItem": [
+        {
+          "command": "builder-bridge-br.newCppUnit",
+          "group": "1_code@1"
+        },
+        {
+          "command": "builder-bridge-br.newCppFile",
+          "group": "1_code@2"
+        },
+        {
+          "command": "builder-bridge-br.newHeaderFile",
+          "group": "1_code@3"
+        },
+        {
+          "command": "builder-bridge-br.newDelphiUnit",
+          "group": "1_code@4"
+        },
+        {
+          "command": "builder-bridge-br.newVirtualFolder",
+          "group": "2_folder@1"
+        }
+      ]
+    },
+    "submenus": [
+      {
+        "id": "builderBridge.sourceExplorer",
+        "label": "Builder Bridge BR"
+      },
+      {
+        "id": "builderBridge.newItem",
+        "label": "Novo"
+      }
+    ],
+    "grammars": [
+      {
+        "scopeName": "builderbridge.embarcadero.cpp.injection",
+        "path": "./syntaxes/embarcadero-cpp.tmLanguage.json",
+        "injectTo": [
+          "source.cpp",
+          "source.c"
+        ]
+      }
+    ]
+  },
+  "files": [
+    "dist/**",
+    "media/**",
+    "syntaxes/**",
+    "resources/**",
+    "README.md",
+    "LICENSE.md",
+    "LICENSE-PT-BR.md",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "THIRD_PARTY_NOTICES.md",
+    "LEGAL-NOTICE-BR.md",
+    "TRANSLATION-NOTICE.md",
+    "TODO.md",
+    "IMPLEMENTATION-NOTES.md",
+    "FILES.md"
+  ],
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "npm run check-types && npm run lint && node esbuild.js",
+    "watch": "npm-run-all -p watch:*",
+    "watch:esbuild": "node esbuild.js --watch",
+    "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+    "package": "npm run check-types && npm run lint && node esbuild.js --production",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "check-types": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.134.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "24.x",
+    "typescript-eslint": "^8.61.1",
+    "eslint": "^10.5.0",
+    "esbuild": "^0.28.1",
+    "npm-run-all": "^4.1.5",
+    "typescript": "^6.0.3",
+    "@vscode/test-cli": "^0.0.15",
+    "@vscode/test-electron": "^3.0.0"
+  },
+  "overrides": {
+    "diff": "^8.0.4",
+    "serialize-javascript": "^7.0.6"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  },
+  "extensionDependencies": [
+    "ms-vscode.cpptools"
+  ],
+  "extensionPack": [
+    "hars.CppSnippets"
+  ]
+}

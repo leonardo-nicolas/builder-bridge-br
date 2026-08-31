@@ -1,0 +1,101 @@
+# Builder Bridge BR
+# VS Code extension + TypeScript/esbuild + PowerShell backend
+
+# ---------------------------------------------------------------------------
+# Node.js / npm
+# ---------------------------------------------------------------------------
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.npm/
+.pnpm-store/
+
+# Keep package-lock.json versioned.
+
+# ---------------------------------------------------------------------------
+# Build / bundle / test output
+# ---------------------------------------------------------------------------
+dist/
+out/
+build/
+coverage/
+.nyc_output/
+.vscode-test/
+*.tsbuildinfo
+
+# VS Code extension packages / publishing artifacts
+*.vsix
+*.tgz
+
+# ---------------------------------------------------------------------------
+# Local environment / secrets
+# ---------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+
+# ---------------------------------------------------------------------------
+# Logs / temporary files
+# ---------------------------------------------------------------------------
+*.log
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+rad-tools-warnings.log
+
+# ---------------------------------------------------------------------------
+# Builder Bridge / rad-tools generated backups and artifacts
+# ---------------------------------------------------------------------------
+*.cbproj.rad-tools-*.bak
+*.groupproj.rad-tools-*.bak
+*.builder-bridge-*.bak
+
+# Generated IntelliSense files when this repository is temporarily used
+# against a C++Builder project. Project-level .vscode metadata below is
+# intentionally NOT ignored as a whole.
+.vscode/c_cpp_properties.json
+.vscode/embarcadero_compat.h
+.vscode/rad-tools-warnings.log
+
+# ---------------------------------------------------------------------------
+# IDE/editor local state
+# ---------------------------------------------------------------------------
+.vs/
+.idea/
+*.code-workspace.user
+
+# Keep .vscode/ committed (launch.json, tasks.json, extensions.json, etc.).
+
+# ---------------------------------------------------------------------------
+# Windows / macOS filesystem noise
+# ---------------------------------------------------------------------------
+Thumbs.db
+Thumbs.db:encryptable
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# ---------------------------------------------------------------------------
+# Generic archives / local scratch
+# ---------------------------------------------------------------------------
+*.7z
+*.zip
+*.rar
+*.tar
+*.tar.gz
+*.gz
+
+# Do not ignore project-owned legal/resources files such as:
+# resources/rad-tools.ps1
+# resources/rad-tools.ps1.sha256
+# resources/cbversions.json
+# LICENSE.md
+# LICENSE-PT-BR.md
+# THIRD_PARTY_NOTICES.md
+# TODO.md
